@@ -2,3 +2,14 @@ evidence/ingestion/*.log
 __pycache__/
 .kaggle/
 .DS_Store
+
+
+# Phase 2 local working files
+phase2/runs/
+phase2/model-v*/
+phase2/.job_*
+phase2/.model_version
+phase2/.tracking_uri
+phase2/.data_source.json
+phase2/deploy/blue.resolved.yml
+mlruns/
