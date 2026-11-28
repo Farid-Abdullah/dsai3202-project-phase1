@@ -1,0 +1,34 @@
+{
+  "predictions": 21,
+  "refused": 2,
+  "served_by": {
+    "blue": 21
+  },
+  "last": {
+    "utc": "2026-11-28T12:40:03+00:00",
+    "input": {
+      "price": 167.06,
+      "category_l1": "electronics",
+      "brand_known": 1.0,
+      "hour_utc": 5.0,
+      "session_elapsed_sec": 437.0,
+      "session_views_before": 6.0,
+      "session_same_product_views_before": 1.0,
+      "session_carts_before": 1.0,
+      "user_prior_events": 7.0,
+      "user_prior_sessions": 0.0,
+      "user_prior_carts": 1.0,
+      "user_prior_purchases": 0.0,
+      "user_prior_purchase_per_cart": 0.0,
+      "user_days_since_first_seen": 0.0050578703703703706,
+      "product_prior_carts": 12191.0,
+      "product_prior_purchases": 4484.0,
+      "product_prior_conv_rate": 0.36781232056435076
+    },
+    "probability": 0.508235,
+    "prediction": 1,
+    "model": "cart-conversion:1",
+    "deployment": "blue",
+    "ms": 33
+  }
+}
