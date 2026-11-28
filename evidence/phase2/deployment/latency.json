@@ -1,0 +1,15 @@
+{
+  "model": "cart-conversion:1",
+  "what": "client-observed, one row per request, sequential, from this VM",
+  "requests": 200,
+  "failures": 0,
+  "p50_ms": 29.7,
+  "p95_ms": 39.8,
+  "p99_ms": 48.1,
+  "max_ms": 53.6,
+  "target_p95_ms": 1000,
+  "target_met": true,
+  "batch_100_rows_mean_ms": 35.6,
+  "batch_rows_per_second": 2805.9,
+  "measured_utc": "2026-11-28T10:20:30Z"
+}

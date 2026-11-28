@@ -1,0 +1,53 @@
+{
+  "app_insights_enabled": false,
+  "code_configuration": {
+    "code": "/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-farid-60304642/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260304642/codes/2b193bc8-6bdc-46d0-86a2-264e6ffc175f/versions/1",
+    "scoring_script": "score.py"
+  },
+  "creation_context": {
+    "created_at": "2026-11-28T10:10:50.181788+00:00",
+    "created_by": "Farid Abdul Rehman",
+    "last_modified_at": "2026-11-28T10:10:50.181789+00:00"
+  },
+  "egress_public_network_access": "enabled",
+  "endpoint_name": "epdsai320260304642",
+  "environment": "azureml:/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-farid-60304642/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260304642/environments/cart-inference-env/versions/1",
+  "environment_variables": {
+    "AML_APP_ROOT": "/var/azureml-app/project",
+    "AZUREML_ENTRY_SCRIPT": "score.py",
+    "AZUREML_MODEL_DIR": "/var/azureml-app/azureml-models/cart-conversion/1"
+  },
+  "id": "/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-farid-60304642/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260304642/onlineEndpoints/epdsai320260304642/deployments/blue",
+  "instance_count": 1,
+  "instance_type": "Standard_DS2_v2",
+  "liveness_probe": {
+    "failure_threshold": 30,
+    "initial_delay": 10,
+    "period": 10,
+    "success_threshold": 1,
+    "timeout": 2
+  },
+  "model": "azureml:/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-farid-60304642/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260304642/models/cart-conversion/versions/1",
+  "name": "blue",
+  "properties": {
+    "AzureAsyncOperationUri": "https://management.azure.com/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/providers/Microsoft.MachineLearningServices/locations/qatarcentral/mfeOperationsStatus/odidp:745a822a-04f4-4c00-9cb4-a145110add95:9b82668c-1393-4d66-a2a2-443f6ad00004?api-version=2023-04-01-preview"
+  },
+  "provisioning_state": "Succeeded",
+  "readiness_probe": {
+    "failure_threshold": 30,
+    "initial_delay": 10,
+    "period": 10,
+    "success_threshold": 1,
+    "timeout": 2
+  },
+  "request_settings": {
+    "max_concurrent_requests_per_instance": 2,
+    "request_timeout_ms": 10000
+  },
+  "resourceGroup": "rg-dsai3202-farid-60304642",
+  "scale_settings": {
+    "type": "default"
+  },
+  "tags": {},
+  "type": "managed"
+}

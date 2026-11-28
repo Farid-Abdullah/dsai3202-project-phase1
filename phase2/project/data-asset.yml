@@ -1,0 +1,12 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: cart-features
+version: 1
+type: uri_folder
+description: Retained copy of dsai3202_databricks.s_60304642.project_features_v1 at Delta version 5 (feature set v1)
+path: abfss://curated@amazonlake60304642.dfs.core.windows.net/project_snapshots/bf8afb4895a0efab74dbda3ec0a55b866217eadf6430dc73a098377b0d2246ba/features/
+tags:
+  snapshot_sha256: bf8afb4895a0efab74dbda3ec0a55b866217eadf6430dc73a098377b0d2246ba
+  source_table: dsai3202_databricks.s_60304642.project_features_v1
+  source_delta_version: "5"
+  feature_set_version: "1"
+  rows: "2053770"

@@ -1,0 +1,697 @@
+{
+  "endpoint": "https://epdsai320260304642.qatarcentral.inference.ml.azure.com/score",
+  "deployment": "blue",
+  "expected_model": "cart-conversion:1",
+  "passed": true,
+  "cases": [
+    {
+      "case": "valid_3_rows",
+      "expected_status": 200,
+      "status": 200,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 200,
+      "score_py_status": 200,
+      "client_ms": 70.8,
+      "request": {
+        "data": [
+          {
+            "id": "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+            "price": 61.75,
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "appliances"
+          },
+          {
+            "id": "23b31dea-acc1-4e3b-9474-941db204f692|1005100",
+            "price": 133.07,
+            "brand_known": 1.0,
+            "hour_utc": 19.0,
+            "session_elapsed_sec": 72.0,
+            "session_views_before": 5.0,
+            "session_same_product_views_before": 4.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 275.0,
+            "user_prior_sessions": 35.0,
+            "user_prior_carts": 5.0,
+            "user_prior_purchases": 3.0,
+            "user_prior_purchase_per_cart": 0.6,
+            "user_days_since_first_seen": 27.10328703703704,
+            "product_prior_carts": 26470.0,
+            "product_prior_purchases": 9242.0,
+            "product_prior_conv_rate": 0.34914998111069134,
+            "category_l1": "electronics"
+          },
+          {
+            "id": "0ebce06a-692b-4274-a125-19f40a570976|3801135",
+            "price": 17.99,
+            "brand_known": 1.0,
+            "hour_utc": 6.0,
+            "session_elapsed_sec": 93.0,
+            "session_views_before": 4.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 1.0,
+            "user_prior_events": 5.0,
+            "user_prior_sessions": 0.0,
+            "user_prior_carts": 1.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 0.0010763888888888889,
+            "product_prior_carts": 56.0,
+            "product_prior_purchases": 20.0,
+            "product_prior_conv_rate": 0.35714285714285715,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "ids": [
+          "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+          "23b31dea-acc1-4e3b-9474-941db204f692|1005100",
+          "0ebce06a-692b-4274-a125-19f40a570976|3801135"
+        ],
+        "predictions": [
+          1,
+          1,
+          0
+        ],
+        "probabilities": [
+          0.434001,
+          0.517433,
+          0.341758
+        ],
+        "threshold": 0.37563803791999817,
+        "model": "cart-conversion:1",
+        "n": 3
+      }
+    },
+    {
+      "case": "valid_nullable_rates_null",
+      "expected_status": 200,
+      "status": 200,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 200,
+      "score_py_status": 200,
+      "client_ms": 42.4,
+      "request": {
+        "data": [
+          {
+            "id": "nulls",
+            "price": 61.75,
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": null,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": null,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "ids": [
+          "nulls"
+        ],
+        "predictions": [
+          1
+        ],
+        "probabilities": [
+          0.464792
+        ],
+        "threshold": 0.37563803791999817,
+        "model": "cart-conversion:1",
+        "n": 1
+      }
+    },
+    {
+      "case": "valid_unseen_category",
+      "expected_status": 200,
+      "status": 200,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 200,
+      "score_py_status": 200,
+      "client_ms": 41.9,
+      "request": {
+        "data": [
+          {
+            "id": "newcat",
+            "price": 61.75,
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "never-seen-category"
+          }
+        ]
+      },
+      "response": {
+        "ids": [
+          "newcat"
+        ],
+        "predictions": [
+          1
+        ],
+        "probabilities": [
+          0.383592
+        ],
+        "threshold": 0.37563803791999817,
+        "model": "cart-conversion:1",
+        "n": 1
+      }
+    },
+    {
+      "case": "empty_body",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 20.9,
+      "request": "",
+      "response": {
+        "error": "empty body: send {\"data\": [{...}, ...]}",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1"
+      }
+    },
+    {
+      "case": "not_json",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 28.4,
+      "request": "price=12",
+      "response": {
+        "error": "body is not valid JSON: Expecting value: line 1 column 1 (char 0)",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1"
+      }
+    },
+    {
+      "case": "no_data_key",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 25.7,
+      "request": {
+        "rows": [
+          {
+            "id": "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+            "price": 61.75,
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "error": "missing top-level key 'data'",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1"
+      }
+    },
+    {
+      "case": "missing_field",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 17.2,
+      "request": {
+        "data": [
+          {
+            "id": "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "error": "missing field(s): price",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1",
+        "missing": [
+          "price"
+        ]
+      }
+    },
+    {
+      "case": "wrong_type",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 20.5,
+      "request": {
+        "data": [
+          {
+            "id": "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+            "price": "cheap",
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": "many",
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "error": "wrong type or value: row 0: price expected a number, got 'cheap'; row 0: session_views_before expected a number, got 'many'",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1",
+        "wrong": [
+          "row 0: price expected a number, got 'cheap'",
+          "row 0: session_views_before expected a number, got 'many'"
+        ]
+      }
+    },
+    {
+      "case": "null_not_allowed",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 26.9,
+      "request": {
+        "data": [
+          {
+            "id": "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+            "price": 61.75,
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": null,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "error": "wrong type or value: row 0: user_prior_carts is null (only product_prior_conv_rate, user_prior_purchase_per_cart may be null)",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1",
+        "wrong": [
+          "row 0: user_prior_carts is null (only product_prior_conv_rate, user_prior_purchase_per_cart may be null)"
+        ]
+      }
+    },
+    {
+      "case": "negative_price",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 17.5,
+      "request": {
+        "data": [
+          {
+            "id": "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+            "price": -5.0,
+            "brand_known": 1.0,
+            "hour_utc": 15.0,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "error": "wrong type or value: row 0: price must be >= 0, got -5.0",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1",
+        "wrong": [
+          "row 0: price must be >= 0, got -5.0"
+        ]
+      }
+    },
+    {
+      "case": "hour_out_of_range",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 24.8,
+      "request": {
+        "data": [
+          {
+            "id": "bbb81f57-a841-46e4-b097-db3b5e14c99a|2900957",
+            "price": 61.75,
+            "brand_known": 1.0,
+            "hour_utc": 27,
+            "session_elapsed_sec": 9.0,
+            "session_views_before": 1.0,
+            "session_same_product_views_before": 1.0,
+            "session_carts_before": 0.0,
+            "user_prior_events": 42.0,
+            "user_prior_sessions": 12.0,
+            "user_prior_carts": 3.0,
+            "user_prior_purchases": 0.0,
+            "user_prior_purchase_per_cart": 0.0,
+            "user_days_since_first_seen": 1.226736111111111,
+            "product_prior_carts": 441.0,
+            "product_prior_purchases": 176.0,
+            "product_prior_conv_rate": 0.39909297052154197,
+            "category_l1": "appliances"
+          }
+        ]
+      },
+      "response": {
+        "error": "wrong type or value: row 0: hour_utc must be 0..23, got 27",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1",
+        "wrong": [
+          "row 0: hour_utc must be 0..23, got 27"
+        ]
+      }
+    },
+    {
+      "case": "too_many_rows",
+      "expected_status": 400,
+      "status": 400,
+      "pass": true,
+      "served_by": "blue",
+      "gateway_status": 424,
+      "score_py_status": "400",
+      "client_ms": 36.9,
+      "request": {
+        "data": "<1001 rows>"
+      },
+      "response": {
+        "error": "too many rows: 1001 (max 1000 per request); split the request",
+        "expected_columns": [
+          "price",
+          "brand_known",
+          "hour_utc",
+          "session_elapsed_sec",
+          "session_views_before",
+          "session_same_product_views_before",
+          "session_carts_before",
+          "user_prior_events",
+          "user_prior_sessions",
+          "user_prior_carts",
+          "user_prior_purchases",
+          "user_prior_purchase_per_cart",
+          "user_days_since_first_seen",
+          "product_prior_carts",
+          "product_prior_purchases",
+          "product_prior_conv_rate",
+          "category_l1"
+        ],
+        "nullable": [
+          "product_prior_conv_rate",
+          "user_prior_purchase_per_cart"
+        ],
+        "model": "cart-conversion:1",
+        "rows_received": 1001,
+        "max_rows": 1000
+      }
+    }
+  ]
+}

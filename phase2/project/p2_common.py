@@ -71,12 +71,14 @@ class Endpoint:
         if deployment:
             headers["azureml-model-deployment"] = deployment
         req = urllib.request.Request(self.uri, data=data, headers=headers, method="POST")
+        self.model_status = ""
         t0 = time.perf_counter()
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 status, text, by = r.status, r.read().decode(), r.headers.get("azureml-model-deployment", "")
         except urllib.error.HTTPError as e:
             status, text, by = e.code, e.read().decode(errors="replace"), e.headers.get("azureml-model-deployment", "")
+            self.model_status = e.headers.get("ms-azureml-model-error-statuscode", "")
         ms = (time.perf_counter() - t0) * 1000
         try:
             out = json.loads(text)

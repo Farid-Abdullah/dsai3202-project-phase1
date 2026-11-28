@@ -41,11 +41,16 @@ def main():
     for name, body, expect in cases:
         raw = isinstance(body, bytes)
         status, resp, by, ms = ep.post(body, raw=raw, deployment=a.deployment)
+        # Managed endpoints relabel a non-200 answer from score.py as 424 "Model Error" and keep score.py's
+        # own status in the header ms-azureml-model-error-statuscode (Azure ML troubleshooting docs).
+        if expect == 400 and status == 424 and ep.model_status == "400":
+            status = 400
         ok = status == expect and isinstance(resp, dict) and (
             ("error" in resp) if expect == 400 else (resp.get("model") == want and len(resp.get("predictions", [])) > 0))
         passed += ok
         shown = body.decode() if raw else (body if name != "too_many_rows" else {"data": f"<{len(body['data'])} rows>"})
-        out.append({"case": name, "expected_status": expect, "status": status, "pass": ok, "served_by": by,
+        out.append({"case": name, "expected_status": expect, "status": status, "pass": ok, "served_by": by, "gateway_status": 424 if ep.model_status else status,
+                    "score_py_status": ep.model_status or status,
                     "client_ms": round(ms, 1), "request": shown, "response": resp})
         print(f"{'✅' if ok else '❌'} {name:26s} HTTP {status}  {json.dumps(resp)[:120]}")
     save(f"functional_{a.deployment}.json", {"endpoint": ep.uri, "deployment": a.deployment, "expected_model": want,

@@ -1,0 +1,141 @@
+{
+  "results": {
+    "baseline_product_rate": {
+      "val": {
+        "roc_auc": 0.6233209216474562,
+        "pr_auc": 0.566212391682748,
+        "log_loss": 0.6671245020657881,
+        "threshold": 0.32498568892161134,
+        "f1": 0.6344925160290601,
+        "precision": 0.4710927078701645,
+        "recall": 0.9714387227653551,
+        "accuracy": 0.4852077556485709,
+        "rows": 189694,
+        "positive_rate": 0.45995656162029375
+      },
+      "test": {
+        "roc_auc": 0.6126019641265288,
+        "pr_auc": 0.5550047098209157,
+        "log_loss": 0.6723919545764472,
+        "threshold": 0.32498568892161134,
+        "f1": 0.6280981130906685,
+        "precision": 0.46274485514876307,
+        "recall": 0.9773281191908899,
+        "accuracy": 0.4716184656778156,
+        "rows": 318147,
+        "positive_rate": 0.4565373868054704
+      }
+    },
+    "majority_class": {
+      "test": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.4565373868054704,
+        "log_loss": 6.3072976309792805,
+        "threshold": 0.5,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.5434626131945296,
+        "rows": 318147,
+        "positive_rate": 0.4565373868054704
+      }
+    },
+    "logistic_regression": {
+      "val": {
+        "roc_auc": 0.7327940736043912,
+        "pr_auc": 0.7064927597572139,
+        "log_loss": 0.6072093751806638,
+        "threshold": 0.41992801702899746,
+        "f1": 0.6659542491314362,
+        "precision": 0.579844500148702,
+        "recall": 0.7820999186255745,
+        "accuracy": 0.6391135196685188,
+        "rows": 189694,
+        "positive_rate": 0.45995656162029375
+      },
+      "test": {
+        "roc_auc": 0.736408280078302,
+        "pr_auc": 0.7102417975295887,
+        "log_loss": 0.6048984572083678,
+        "threshold": 0.41992801702899746,
+        "f1": 0.6658729696687431,
+        "precision": 0.5768051479116867,
+        "recall": 0.7874709114192473,
+        "accuracy": 0.6392045186658998,
+        "rows": 318147,
+        "positive_rate": 0.4565373868054704
+      }
+    },
+    "xgboost": {
+      "val": {
+        "roc_auc": 0.7407322540329102,
+        "pr_auc": 0.7184857226951319,
+        "log_loss": 0.5946425436824511,
+        "threshold": 0.37563803791999817,
+        "f1": 0.6686566025500424,
+        "precision": 0.5725110434306897,
+        "recall": 0.8036125660450884,
+        "accuracy": 0.6336731789091906,
+        "rows": 189694,
+        "positive_rate": 0.45995656162029375
+      },
+      "test": {
+        "roc_auc": 0.7433985452484165,
+        "pr_auc": 0.7210395612791145,
+        "log_loss": 0.5917845259352681,
+        "threshold": 0.37563803791999817,
+        "f1": 0.6682389297767658,
+        "precision": 0.5779177718832891,
+        "recall": 0.7920218112719111,
+        "accuracy": 0.6409647112812631,
+        "rows": 318147,
+        "positive_rate": 0.4565373868054704
+      },
+      "chosen": {
+        "max_depth": 6,
+        "n_trees": 214,
+        "val_roc_auc": 0.7407322540329102,
+        "fit_seconds": 23.6
+      },
+      "trials": [
+        {
+          "max_depth": 4,
+          "n_trees": 566,
+          "val_roc_auc": 0.7407255484169469,
+          "fit_seconds": 47.1
+        },
+        {
+          "max_depth": 6,
+          "n_trees": 214,
+          "val_roc_auc": 0.7407322540329102,
+          "fit_seconds": 23.6
+        },
+        {
+          "max_depth": 8,
+          "n_trees": 111,
+          "val_roc_auc": 0.7406285371347348,
+          "fit_seconds": 17.3
+        }
+      ]
+    }
+  },
+  "bootstrap_auc_gain": {
+    "reps": 1000,
+    "cluster": "user_id",
+    "mean": 0.13076101961941375,
+    "ci95_low": 0.1282114764368006,
+    "ci95_high": 0.13325035532607607,
+    "share_reps_gain_le_0": 0.0
+  },
+  "verdict": {
+    "test_auc_gain": 0.13079658112188774,
+    "required_gain": 0.05,
+    "c1_gain_at_least_0_05": true,
+    "c2_ci95_excludes_zero": true,
+    "c3_gain_positive_every_test_day": true,
+    "c3b_gain_at_least_0_05_every_test_day": true,
+    "black_friday_2019_11_29_in_test": true,
+    "hypothesis_supported": true
+  },
+  "heavy_user_cut": 848.0
+}

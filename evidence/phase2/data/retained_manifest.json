@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "source_table": "dsai3202_databricks.s_60304642.project_features_v1",
+  "source_delta_version": 5,
+  "feature_set_version": 1,
+  "source_fingerprint": {
+    "rows": 2053770,
+    "hash_sum": "15462745383628156087548"
+  },
+  "export_path": "curated/project/features_v1_export/delta_v5",
+  "parts": [
+    {
+      "path": "part-00000-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-23-1.c000.snappy.parquet",
+      "sha256": "e5c35db6cfab90fe36d66fa8da3c73f82b0b0f08a6d531b880fb0aa58eb9a768",
+      "rows": 256721,
+      "bytes": 20459570
+    },
+    {
+      "path": "part-00001-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-24-1.c000.snappy.parquet",
+      "sha256": "4cca5c41219a44d841ffdc0798c3e1868ff4253e6a996bf63bd7b9380bb94fca",
+      "rows": 256721,
+      "bytes": 20464650
+    },
+    {
+      "path": "part-00002-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-25-1.c000.snappy.parquet",
+      "sha256": "fe4ae63a56f984db90d8c463bb591d52bba2b2eeb8570aeb8937b1afdceb3924",
+      "rows": 256723,
+      "bytes": 20454140
+    },
+    {
+      "path": "part-00003-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-26-1.c000.snappy.parquet",
+      "sha256": "31c6cb819cd9b3a758f6728c542eebcf4bd83df339a322d73fe4a48f95ac38c5",
+      "rows": 256722,
+      "bytes": 20486180
+    },
+    {
+      "path": "part-00004-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-27-1.c000.snappy.parquet",
+      "sha256": "9fa9aa6981e5db4f5a91bfabb6d76cfb0a2c2a2c9550bff621444ff027137b20",
+      "rows": 256720,
+      "bytes": 20502298
+    },
+    {
+      "path": "part-00005-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-28-1.c000.snappy.parquet",
+      "sha256": "b39a59c4d520de8bd58ebc762f25716a6fcce28baee7e0bbc8506a4dada13293",
+      "rows": 256721,
+      "bytes": 20475936
+    },
+    {
+      "path": "part-00006-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-29-1.c000.snappy.parquet",
+      "sha256": "79c157bc559ac21a159f58dc53d13b8bcd144f22ffe139a74bd708e229891d9e",
+      "rows": 256721,
+      "bytes": 20463656
+    },
+    {
+      "path": "part-00007-tid-183672064930583439-eac8cd61-2d07-4f49-a536-d01e533c824e-30-1.c000.snappy.parquet",
+      "sha256": "ad89fb6aaa8a3ff9f81a35083aba6d3cc77b575ead88537fec919878a90975cb",
+      "rows": 256721,
+      "bytes": 20474058
+    }
+  ],
+  "rows": 2053770,
+  "snapshot_sha256": "bf8afb4895a0efab74dbda3ec0a55b866217eadf6430dc73a098377b0d2246ba",
+  "path": "abfss://curated@amazonlake60304642.dfs.core.windows.net/project_snapshots/bf8afb4895a0efab74dbda3ec0a55b866217eadf6430dc73a098377b0d2246ba/features/"
+}

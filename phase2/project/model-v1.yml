@@ -1,0 +1,32 @@
+$schema: https://azuremlschemas.azureedge.net/latest/model.schema.json
+name: cart-conversion
+version: 1
+type: mlflow_model
+path: azureml://jobs/tidy_tree_drlxg7v6xr/outputs/artifacts/paths/model/
+description: "Cart-to-purchase conversion (XGBoost) on cart-features:1, threshold 0.375638. From run tidy_tree_drlxg7v6xr."
+tags:
+  git_commit: "744c2e0c688cd4ae0fab6663d8c06e77f72697d7"
+  training_run: "tidy_tree_drlxg7v6xr"
+  data_asset: "cart-features:1"
+  data_sha256: "bf8afb4895a0efab74dbda3ec0a55b866217eadf6430dc73a098377b0d2246ba"
+  feature_set: "project_features_v1:1"
+  feature_set_version: "1"
+  features: "price,brand_known,hour_utc,session_elapsed_sec,session_views_before,session_same_product_views_before,session_carts_before,user_prior_events,user_prior_sessions,user_prior_carts,user_prior_purchases,user_prior_purchase_per_cart,user_days_since_first_seen,product_prior_carts,product_prior_purchases,product_prior_conv_rate,category_l1"
+  excluded_features: "weekday"
+  split_id: "ad8b6293fc6dccee"
+  split_rule: "{\"exclude_dates\": [\"2019-11-14\", \"2019-11-15\", \"2019-11-16\"], \"train_end\": \"2019-11-20\", \"val_end\": \"2019-11-24\"}"
+  test_membership_sha256: "d216da48e53e88e936b04e639d3319d500423ac802820aaae6da0cc91de5af92"
+  seed: "42"
+  model: "xgboost in sklearn Pipeline (median imputer + missing indicators + one-hot), FixedThresholdClassifier"
+  hyperparameters: "max_depth=6, n_trees=214, learning_rate=0.1, subsample=0.8, colsample_bytree=0.8"
+  threshold: "0.375638"
+  test_roc_auc: "0.7434"
+  test_pr_auc: "0.721"
+  test_f1: "0.6682"
+  baseline_test_roc_auc: "0.6126"
+  test_auc_gain: "0.1308"
+  auc_gain_ci95: "[0.1282, 0.1333]"
+  hypothesis_supported: "True"
+  latency_p95_ms: "4.33"
+  limitations: "Nov-2019 only; 14-16 Nov excluded (no purchases logged); input = computed features from pipeline/04_features; tested on 25-30 Nov only"
+  stage: "candidate"

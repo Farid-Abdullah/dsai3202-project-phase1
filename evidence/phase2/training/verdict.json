@@ -1,0 +1,10 @@
+{
+  "test_auc_gain": 0.13079658112188774,
+  "required_gain": 0.05,
+  "c1_gain_at_least_0_05": true,
+  "c2_ci95_excludes_zero": true,
+  "c3_gain_positive_every_test_day": true,
+  "c3b_gain_at_least_0_05_every_test_day": true,
+  "black_friday_2019_11_29_in_test": true,
+  "hypothesis_supported": true
+}

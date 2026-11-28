@@ -1,0 +1,158 @@
+{
+  "method": "cart-date-fixed-rule-v1",
+  "rule": {
+    "exclude_dates": [
+      "2019-11-14",
+      "2019-11-15",
+      "2019-11-16"
+    ],
+    "train_end": "2019-11-20",
+    "val_end": "2019-11-24"
+  },
+  "counts": {
+    "train": 840899,
+    "val": 189694,
+    "test": 318147,
+    "excluded": 705030
+  },
+  "membership_sha256": {
+    "train": "e43f3d0fd4350123752abc562a1f5990697facb0d6fed83c41954758d55f4206",
+    "val": "fb93441b20e4f2a6853260ad78df8f6da2dfe11cbdb51c48e03cbc6148b8e571",
+    "test": "d216da48e53e88e936b04e639d3319d500423ac802820aaae6da0cc91de5af92",
+    "excluded": "432282e1e837511a49bd287dfd0109cfc5a84504e3e19682a54cb847c0050756"
+  },
+  "days": {
+    "train": {
+      "2019-11-01": {
+        "rows": 13075,
+        "positive_rate": 0.5286
+      },
+      "2019-11-02": {
+        "rows": 12908,
+        "positive_rate": 0.515
+      },
+      "2019-11-03": {
+        "rows": 13331,
+        "positive_rate": 0.5149
+      },
+      "2019-11-04": {
+        "rows": 15259,
+        "positive_rate": 0.5167
+      },
+      "2019-11-05": {
+        "rows": 13744,
+        "positive_rate": 0.5238
+      },
+      "2019-11-06": {
+        "rows": 13919,
+        "positive_rate": 0.5366
+      },
+      "2019-11-07": {
+        "rows": 13771,
+        "positive_rate": 0.5237
+      },
+      "2019-11-08": {
+        "rows": 53131,
+        "positive_rate": 0.4482
+      },
+      "2019-11-09": {
+        "rows": 49211,
+        "positive_rate": 0.4308
+      },
+      "2019-11-10": {
+        "rows": 49875,
+        "positive_rate": 0.4272
+      },
+      "2019-11-11": {
+        "rows": 52627,
+        "positive_rate": 0.4376
+      },
+      "2019-11-12": {
+        "rows": 49357,
+        "positive_rate": 0.427
+      },
+      "2019-11-13": {
+        "rows": 50123,
+        "positive_rate": 0.4164
+      },
+      "2019-11-17": {
+        "rows": 281948,
+        "positive_rate": 0.5424
+      },
+      "2019-11-18": {
+        "rows": 58126,
+        "positive_rate": 0.4512
+      },
+      "2019-11-19": {
+        "rows": 50517,
+        "positive_rate": 0.457
+      },
+      "2019-11-20": {
+        "rows": 49977,
+        "positive_rate": 0.4608
+      }
+    },
+    "val": {
+      "2019-11-21": {
+        "rows": 51085,
+        "positive_rate": 0.4542
+      },
+      "2019-11-22": {
+        "rows": 47965,
+        "positive_rate": 0.4616
+      },
+      "2019-11-23": {
+        "rows": 44495,
+        "positive_rate": 0.4606
+      },
+      "2019-11-24": {
+        "rows": 46149,
+        "positive_rate": 0.4639
+      }
+    },
+    "test": {
+      "2019-11-25": {
+        "rows": 49107,
+        "positive_rate": 0.4657
+      },
+      "2019-11-26": {
+        "rows": 49838,
+        "positive_rate": 0.4463
+      },
+      "2019-11-27": {
+        "rows": 49434,
+        "positive_rate": 0.4571
+      },
+      "2019-11-28": {
+        "rows": 49825,
+        "positive_rate": 0.4515
+      },
+      "2019-11-29": {
+        "rows": 63508,
+        "positive_rate": 0.4562
+      },
+      "2019-11-30": {
+        "rows": 56435,
+        "positive_rate": 0.4619
+      }
+    },
+    "excluded": {
+      "2019-11-14": {
+        "rows": 111705,
+        "positive_rate": 0.1825
+      },
+      "2019-11-15": {
+        "rows": 320598,
+        "positive_rate": 0.0
+      },
+      "2019-11-16": {
+        "rows": 272727,
+        "positive_rate": 0.1962
+      }
+    }
+  },
+  "split_id": "ad8b6293fc6dccee",
+  "label_availability": "label = purchase later in the same session; features use only earlier events",
+  "data_sha256": "bf8afb4895a0efab74dbda3ec0a55b866217eadf6430dc73a098377b0d2246ba",
+  "sample_frac": 0.0
+}

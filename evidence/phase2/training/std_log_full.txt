@@ -1,0 +1,25 @@
+/azureml-envs/azureml_1fba20e521bf6790cb1694f60ea0627e/lib/python3.11/site-packages/azureml/mlflow/_protos/aml_service_pb2.py:10: UserWarning: google.protobuf.service module is deprecated. RPC implementations should provide code generator plugins which generate code specific to the RPC implementation. service.py will be removed in Jan 2025
+  from google.protobuf import service as _service
+/azureml-envs/azureml_1fba20e521bf6790cb1694f60ea0627e/lib/python3.11/site-packages/mlflow/types/utils.py:407: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+  warnings.warn(
+2026/11/28 10:06:50 INFO mlflow.tracking._tracking_service.client: 🏃 View run train-full at: https://qatarcentral.api.azureml.ms/mlflow/v2.0/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-farid-60304642/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260304642/#/experiments/05cd719e-a5da-4a6d-b8fa-c8d6d3335c85/runs/tidy_tree_drlxg7v6xr.
+2026/11/28 10:06:50 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: https://qatarcentral.api.azureml.ms/mlflow/v2.0/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-farid-60304642/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260304642/#/experiments/05cd719e-a5da-4a6d-b8fa-c8d6d3335c85.
+loaded 2,053,770 rows from 8 parquet file(s)
+splits : {"train": 840899, "val": 189694, "test": 318147, "excluded": 705030}
+trial  : {'max_depth': 4, 'n_trees': 566, 'val_roc_auc': 0.7407255484169469, 'fit_seconds': 47.1}
+trial  : {'max_depth': 6, 'n_trees': 214, 'val_roc_auc': 0.7407322540329102, 'fit_seconds': 23.6}
+trial  : {'max_depth': 8, 'n_trees': 111, 'val_roc_auc': 0.7406285371347348, 'fit_seconds': 17.3}
+model  : xgboost depth=6 trees=214 threshold=0.3756  fit 12.3s
+test majority_class         ROC-AUC 0.5000  PR-AUC 0.4565  F1 0.0000
+test baseline_product_rate  ROC-AUC 0.6126  PR-AUC 0.5550  F1 0.6281
+test logistic_regression    ROC-AUC 0.7364  PR-AUC 0.7102  F1 0.6659
+test xgboost                ROC-AUC 0.7434  PR-AUC 0.7210  F1 0.6682
+AUC gain +0.1308  95% CI [+0.1282, +0.1333]  hypothesis supported: True
+ cart_date  rows  positive_rate  baseline_auc  xgb_auc  auc_gain
+2019-11-25 49107         0.4657      0.622669 0.744817  0.122147
+2019-11-26 49838         0.4463      0.610701 0.746848  0.136146
+2019-11-27 49434         0.4571      0.615873 0.749875  0.134002
+2019-11-28 49825         0.4515      0.616726 0.751170  0.134445
+2019-11-29 63508         0.4562      0.604104 0.733553  0.129448
+2019-11-30 56435         0.4619      0.609044 0.737962  0.128918
+latency_ms_per_row 4.05   p95 4.33   (200 single-row predictions)

@@ -1,0 +1,33 @@
+{
+  "auth_mode": "key",
+  "description": "DSAI3202 project Phase 2 - cart-to-purchase conversion",
+  "id": "/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-farid-60304642/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260304642/onlineEndpoints/epdsai320260304642",
+  "identity": {
+    "principal_id": "6fccd830-057e-4c87-8ba9-9d45a05dd9d1",
+    "tenant_id": "b30f4b44-46c6-4070-9997-f87b38d4771c",
+    "type": "system_assigned"
+  },
+  "kind": "Managed",
+  "location": "qatarcentral",
+  "mirror_traffic": {},
+  "name": "epdsai320260304642",
+  "openapi_uri": "https://epdsai320260304642.qatarcentral.inference.ml.azure.com/swagger.json",
+  "properties": {
+    "AzureAsyncOperationUri": "https://management.azure.com/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/providers/Microsoft.MachineLearningServices/locations/qatarcentral/mfeOperationsStatus/oeidp:745a822a-04f4-4c00-9cb4-a145110add95:2bb8731a-54f5-416d-9261-56fe28f430cf?api-version=2022-02-01-preview",
+    "azureml.onlineendpointid": "/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourcegroups/rg-dsai3202-farid-60304642/providers/microsoft.machinelearningservices/workspaces/mlwdsai320260304642/onlineendpoints/epdsai320260304642",
+    "createdAt": "2026-11-28T10:09:37.742608+0000",
+    "createdBy": "Farid Abdul Rehman",
+    "lastModifiedAt": "2026-11-28T10:18:34.276524+0000"
+  },
+  "provisioning_state": "Succeeded",
+  "public_network_access": "enabled",
+  "resourceGroup": "rg-dsai3202-farid-60304642",
+  "scoring_uri": "https://epdsai320260304642.qatarcentral.inference.ml.azure.com/score",
+  "tags": {
+    "course": "DSAI3202",
+    "project": "phase2"
+  },
+  "traffic": {
+    "blue": 100
+  }
+}
