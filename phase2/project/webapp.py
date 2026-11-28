@@ -30,10 +30,10 @@ ROWS = load_fixed_inputs()["data"]                 # 500 real carts from the tes
 DEFAULTS = ROWS[0]
 GROUPS = [   # P2: (heading, [(field, label, hint)])
     ("The cart", [
-        ("price", "Product price (USD)", "For example 163.17."),
+        ("price", "Product price in USD", "For example 163.17."),
         ("category_l1", "Top-level category", "Pick one; a category the model never saw is accepted too."),
-        ("brand_known", "Brand known? (1 = yes, 0 = no)", "0 when the product has no brand in the data."),
-        ("hour_utc", "Hour of the cart (UTC, 0-23)", "For example 17 for 17:00 UTC."),
+        ("brand_known", "Brand known: 1 = yes, 0 = no", "0 when the product has no brand in the data."),
+        ("hour_utc", "Hour of the cart in UTC, 0-23", "For example 17 for 17:00 UTC."),
     ]),
     ("This session, before the cart", [
         ("session_elapsed_sec", "Seconds since the session started", "0 if the cart is the first event."),
@@ -42,7 +42,7 @@ GROUPS = [   # P2: (heading, [(field, label, hint)])
         ("session_carts_before", "Other products carted earlier in the session", ""),
     ]),
     ("The shopper, before this session", [
-        ("user_prior_events", "Earlier events (views, carts, purchases)", "0 for a first-time shopper."),
+        ("user_prior_events", "Earlier views, carts and purchases", "0 for a first-time shopper."),
         ("user_prior_sessions", "Earlier sessions", ""),
         ("user_prior_carts", "Earlier carts", ""),
         ("user_prior_purchases", "Earlier purchases", ""),
@@ -81,6 +81,7 @@ PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
  .big{{font-size:26px;font-weight:700}} .bar{{height:12px;border-radius:6px;background:#e5e8ee;position:relative;margin:10px 0 4px}}
  .fill{{height:12px;border-radius:6px;background:#257de0}} .tick{{position:absolute;top:-4px;width:2px;height:20px;background:#13294b}}
  code{{background:#eef3fa;padding:1px 5px;border-radius:4px}}
+ .fname{{font:700 14px ui-monospace,Menlo,Consolas,monospace;color:#257de0}} .plain{{font-weight:400;color:#5b6474}}
 </style></head><body><main>
 <h1>Will this cart be bought?</h1>
 <p class="muted">The model reads 17 numbers about a cart, its session, the shopper's history and the product's history
@@ -93,6 +94,8 @@ PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 
 
 def field_html(f, label, hint, value):
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)                      # show 42, not 42.0
     v = "" if value is None else str(value)
     if f == "category_l1":
         opts = "".join(f'<option{" selected" if c == v else ""}>{html.escape(c)}</option>' for c in CATEGORIES)
@@ -101,7 +104,8 @@ def field_html(f, label, hint, value):
         box = f'<select id="{f}" name="{f}">{opts}</select>'
     else:
         box = f'<input id="{f}" name="{f}" value="{html.escape(v)}" placeholder="{"empty = null" if f in NULLABLE else ""}">'
-    return f'<div><label for="{f}">{html.escape(label)}</label>{box}<p class="hint">{html.escape(hint)}</p></div>'
+    return (f'<div><label for="{f}"><span class="fname">{f}</span> <span class="plain">({html.escape(label)})</span></label>{box}'
+            f'<p class="hint">{html.escape(hint)}</p></div>')
 
 
 def page(values, note="", result=""):
