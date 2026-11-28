@@ -19,5 +19,6 @@ while :; do
   sleep 30
 done
 D="$P2/runs/$JOB"; mkdir -p "$D"
-az ml job download -n "$JOB" --all --download-path "$D" -o none
+# 'az ml job download --all' fails in some CLI versions (BatchGetResolvedUrisDto 'values'): use MLflow instead
+(cd "$P2/project" && python3 download_run.py "$JOB")
 LOG=$(find "$D" -name std_log.txt | head -1); [ -n "$LOG" ] && grep -E "^(splits|trial|model|test |AUC|latency| cart_date|20)" "$LOG" || true
