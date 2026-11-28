@@ -324,6 +324,6 @@ All checks call the live endpoint from the course VM; inputs, outputs and the an
 
 **Phase 1:** Claude (Anthropic). Full record of requests, responses and my changes: [evidence/AI_Use_Record_Phase1.pdf](evidence/AI_Use_Record_Phase1.pdf).
 
-**Phase 2:** Pending
+**Phase 2:** Claude (Anthropic). Full record of requests, responses and my changes: [evidence/AI_Use_Record_Phase2.pdf](evidence/AI_Use_Record_Phase2.pdf)
 
 All numbers in this README come from the saved evidence files.
