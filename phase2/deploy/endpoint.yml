@@ -1,0 +1,8 @@
+# The front door (Lab-10 deploy/endpoint.yml). Name comes from --name $EP.
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: ep-change-me
+auth_mode: key
+description: DSAI3202 project Phase 2 - cart-to-purchase conversion
+tags:
+  course: DSAI3202
+  project: phase2

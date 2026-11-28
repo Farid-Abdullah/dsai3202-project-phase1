@@ -1,0 +1,34 @@
+# A command job, as in Lab 8: code + command + inputs + environment. No compute: line -> serverless.
+# Adapted from Lab-8 project/job.yml: project inputs instead of features/C/unhappy_weight.
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: train-cart-conversion
+experiment_name: cart-conversion-phase2
+description: Product-rate baseline vs XGBoost on data asset cart-features v1; split by cart_date, test = 25-30 Nov
+
+code: .
+command: >-
+  python train.py
+  --data ${{inputs.data}}
+  --feature_set ${{inputs.feature_set}}
+  --git_commit ${{inputs.git_commit}}
+  --seed ${{inputs.seed}}
+  --max_depths ${{inputs.max_depths}}
+  --bootstrap ${{inputs.bootstrap}}
+  --sample_frac ${{inputs.sample_frac}}
+
+inputs:
+  data:
+    type: uri_folder
+    path: azureml:cart-features:1
+  feature_set: project_features_v1:1
+  git_commit: unknown          # 03_train.sh sets it with --set inputs.git_commit=$(git rev-parse HEAD)
+  seed: 42
+  max_depths: "4,6,8"
+  bootstrap: 1000
+  sample_frac: 0.0
+
+environment: azureml:cart-env:1
+
+identity:
+  type: user_identity

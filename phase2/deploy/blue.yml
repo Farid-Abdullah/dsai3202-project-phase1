@@ -1,0 +1,15 @@
+# Adapted from Lab-10 deploy/blue.yml. One model version (never latest), score.py, the serving image,
+# one Standard_DS2_v2 ($0.137/h in Qatar Central), one replica.
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: ep-change-me           # overridden by --endpoint-name $EP
+model: azureml:cart-conversion:1      # 05_deploy.sh writes the registered version here
+code_configuration:
+  code: ../project
+  scoring_script: score.py
+environment: azureml:cart-inference-env:1
+instance_type: Standard_DS2_v2
+instance_count: 1
+request_settings:
+  request_timeout_ms: 10000
+  max_concurrent_requests_per_instance: 2
